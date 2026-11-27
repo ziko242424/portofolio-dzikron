@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M. Dzikron Al-Idzati, S.Tr.Kom. | Data & System Analyst Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    /* Refined portfolio cards and restrained motion */
+    :root{--portfolio-navy:#10233f;--portfolio-blue:#2563eb;--portfolio-ink:#172a45;--portfolio-muted:#5d6d83;--portfolio-line:#dce5ef;--portfolio-wash:#f4f8fd}
+    html{scroll-padding-top:88px}
+    body{background:linear-gradient(180deg,#f8fbff 0,#fff 38rem);color:var(--portfolio-ink)}
+    .glass-nav{box-shadow:0 5px 24px rgba(16,35,63,.045)}
+    #tentang{position:relative;isolation:isolate;overflow:hidden}
+    #tentang:before{content:"";position:absolute;z-index:-1;width:420px;height:420px;top:60px;right:-145px;border:1px solid rgba(37,99,235,.09);border-radius:50%;box-shadow:0 0 0 34px rgba(37,99,235,.025),0 0 0 68px rgba(37,99,235,.02)}
+    #tentang img{box-shadow:0 25px 65px rgba(16,35,63,.18);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+    #tentang img:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 32px 72px rgba(16,35,63,.22)}
+    #pengalaman .grid>div,#keahlian .grid>div,#sertifikasi .grid>div{position:relative;overflow:hidden;border-radius:20px;box-shadow:0 8px 24px rgba(16,35,63,.045);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+    #pengalaman .grid>div:hover,#keahlian .grid>div:hover,#sertifikasi .grid>div:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(16,35,63,.11);border-color:#9bbcf3}
+    #pengalaman .grid>div:before,#keahlian .grid>div:before,#sertifikasi .grid>div:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,#2563eb,#60a5fa,transparent);opacity:.75}
+    #keahlian .grid>div{background:linear-gradient(155deg,#fff,#f7faff)}
+    #keahlian .grid>div span{transition:transform .2s,border-color .2s,color .2s}
+    #keahlian .grid>div span:hover{transform:translateY(-2px);border-color:#93b4ec;color:#1d4ed8}
+    #sertifikasi .grid>div{min-height:120px;display:flex;flex-direction:column;justify-content:center;padding:20px 19px}
+    #sertifikasi .grid>div p:last-child{line-height:1.5}
+    #project-grid{display:grid;gap:24px}
+    .project-card[hidden]{display:none!important}
+    .project-card{position:relative;isolation:isolate;display:grid!important;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:stretch;border:1px solid #dce5ef!important;border-radius:22px!important;background:#fff;box-shadow:0 10px 30px rgba(16,35,63,.055)!important;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .3s!important}
+    .project-card:after{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#2563eb 0%,#60a5fa 45%,transparent 100%)}
+    .project-card:hover{transform:translateY(-6px)!important;box-shadow:0 22px 50px rgba(16,35,63,.13)!important;border-color:#b8cbed!important}
+    .project-card>div:first-child{width:auto!important;min-width:0;min-height:100%;padding:25px!important;border:0!important;border-right:1px solid #e6edf5!important;background:linear-gradient(145deg,#f0f5fb,#e7eef7)!important;display:flex!important;align-items:center!important;justify-content:center!important}
+    .project-card>div:first-child img{width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:14px;box-shadow:0 8px 24px rgba(16,35,63,.08);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+    .project-card:hover>div:first-child img{transform:scale(1.025)}
+    .project-card>div:last-child{width:auto!important;min-width:0;padding:30px 32px!important}
+    .project-card>div:last-child>div:first-child>div:first-child{align-items:center}
+    .project-card>div:last-child>div:first-child>div:first-child>span:first-child{padding:7px 11px;border-radius:99px;background:#edf4ff;color:#1d4ed8;letter-spacing:.015em}
+    .project-card>div:last-child>div:first-child>div:first-child>span:last-child{padding:6px 10px;border:1px solid #e6edf5;border-radius:99px;background:#f8fafc;color:#607087}
+    .project-card h3{font-size:clamp(20px,2vw,25px);line-height:1.3;letter-spacing:-.035em}
+    .project-card>div:last-child>div:first-child>div.grid{gap:12px!important;margin-top:18px!important}
+    .project-card>div:last-child>div:first-child>div.grid>div{padding:15px!important;border-radius:13px!important;line-height:1.65;transition:transform .25s,box-shadow .25s}
+    .project-card>div:last-child>div:first-child>div.grid>div:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,35,63,.07)}
+    .project-card>div:last-child>div:first-child>div.grid>div:first-child{background:#f6f8fb;border-color:#e5ebf2}
+    .project-card>div:last-child>div:first-child>div.grid>div:last-child{background:#edf4ff;border-color:#d8e7fc}
+    .project-card>div:last-child>div:first-child>div.grid>div>p:first-child{display:flex;align-items:center;gap:7px}
+    .project-card>div:last-child>div:first-child>div.grid>div>p:first-child:before{content:"";width:7px;height:7px;border-radius:50%;background:#3978dc;box-shadow:0 0 0 4px #dceaff}
+    .project-card ul{line-height:1.7}
+    .project-card>div:last-child>div:last-child{display:flex;gap:7px;margin-top:20px!important;padding-top:16px;border-top:1px solid #e8edf3}
+    .project-card>div:last-child>div:last-child span{padding:6px 10px;border:1px solid #e3eaf2;border-radius:7px;background:#fff;color:#40536c;transition:background .2s,color .2s,border-color .2s}
+    .project-card>div:last-child>div:last-child span:hover{background:#edf4ff;border-color:#c8dcfb;color:#1d4ed8}
+    .project-card.system>div:first-child{position:relative;overflow:hidden;justify-content:center;background:linear-gradient(145deg,#17345d,#10233f)!important}
+    .project-card.system>div:first-child:after{content:"";position:absolute;width:260px;height:260px;right:-90px;bottom:-110px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 25px rgba(255,255,255,.035),0 0 0 50px rgba(255,255,255,.025);pointer-events:none}
+    .phone-mockup{width:130px;border:5px solid #1e293b;border-radius:18px;overflow:hidden;box-shadow:0 15px 35px rgba(16,35,63,.3);background:#0f172a;flex-shrink:0}
+    .phone-mockup img{width:100%;height:auto;display:block}
+    .project-card.system>div:first-child.phone-showcase{background:transparent!important}
+    .project-card.system>div:first-child.phone-showcase:after{display:none!important}
+    .project-card.system>div:first-child>div>div{position:relative;z-index:1;min-height:46px;display:flex;align-items:center;border-radius:10px!important;transition:transform .25s,background .25s}
+    .project-card.system>div:first-child>div>div:not(.text-center):hover{transform:translateX(4px);background:rgba(255,255,255,.22)}
+    .project-card.system>div:first-child>p{position:relative;z-index:1;font-size:11px;letter-spacing:.14em}
+    #kontak{position:relative;overflow:hidden;background:linear-gradient(120deg,#10233f,#172f52)}
+    #kontak:before{content:"";position:absolute;width:360px;height:360px;top:-220px;left:calc(50% - 180px);border:1px solid rgba(147,197,253,.18);border-radius:50%;box-shadow:0 0 0 32px rgba(147,197,253,.035),0 0 0 64px rgba(147,197,253,.025)}
+    #kontak>div{position:relative}
+    .motion-card{will-change:transform}
+    body.motion-ready .motion-card,body.motion-ready .motion-section{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+    body.motion-ready .motion-card.is-visible,body.motion-ready .motion-section.is-visible{opacity:1;transform:translateY(0)}
+    .project-card:nth-child(2){transition-delay:.04s!important}.project-card:nth-child(3){transition-delay:.08s!important}.project-card:nth-child(4){transition-delay:.12s!important}.project-card:nth-child(5){transition-delay:.16s!important}
+    @keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+    #tentang .md\:col-span-5>div{animation:softFloat 6s ease-in-out infinite}
+    @media(max-width:1023px){.project-card{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}.project-card>div:last-child{padding:24px!important}.project-card>div:first-child{padding:18px!important}.project-card>div:last-child>div:first-child>div.grid{grid-template-columns:1fr!important}}
+    @media(max-width:767px){.project-card{grid-template-columns:1fr}.project-card>div:first-child{min-height:0!important;border-right:0!important;border-bottom:1px solid #e6edf5!important;padding:20px!important}.project-card>div:first-child img{height:auto;max-height:320px}.project-card.system>div:first-child{min-height:280px!important}.project-card>div:last-child{padding:23px!important}.project-card>div:last-child>div:first-child>div.grid{grid-template-columns:1fr!important}.project-card>div:last-child>div:last-child{margin-top:16px!important}.project-card:hover{transform:translateY(-2px)!important}#tentang:before{width:270px;height:270px;right:-170px;top:150px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}body.motion-ready .motion-card,body.motion-ready .motion-section{opacity:1;transform:none}}
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- NAVBAR -->
+  <nav class="glass-nav fixed top-0 w-full z-50 border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="text-lg font-extrabold tracking-tight text-slate-900">
+        Dzikron<span class="text-blue-600">.data</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#tentang" class="hover:text-blue-600 transition">Tentang</a>
+        <a href="#pengalaman" class="hover:text-blue-600 transition">Pengalaman</a>
+        <a href="#proyek" class="hover:text-blue-600 transition">Proyek</a>
+        <a href="#keahlian" class="hover:text-blue-600 transition">Keahlian</a>
+        <a href="#sertifikasi" class="hover:text-blue-600 transition">Sertifikasi</a>
+      </div>
+      <a href="#kontak" class="px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition">
+        Hubungi Saya
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="tentang" class="pt-32 pb-20 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center">
+      <div class="md:col-span-7 space-y-6">
+        <!-- <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+          Terbuka untuk Peluang Kerja (Data Analyst / System Analyst)
+        </div> -->
+        <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight">
+          Halo, saya <span class="text-blue-600">M. Dzikron Al-Idzati</span>, S.Tr.Kom.
+        </h1>
+        <p class="text-base md:text-lg text-slate-600 leading-relaxed">
+          Lulusan <strong>D4 Manajemen Informatika</strong> Politeknik Negeri Sriwijaya (IPK <strong>3.64/4.00</strong>). Berfokus pada <strong>Analisis Data</strong>, <strong>Perancangan Sistem</strong>, dan <strong>Pengelolaan Basis Data</strong> untuk mengubah data kompleks menjadi wawasan bisnis yang akurat dan solusi digital yang efisien.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#proyek" class="px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-xl shadow-md transition">
+            Lihat Portofolio Proyek
+          </a>
+          <a href="CV-Dzikron.pdf" target="_blank" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-sm font-semibold rounded-xl transition flex items-center gap-2">
+            <span>Unduh CV (PDF)</span>
+          </a>
+        </div>
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 max-w-md">
+          <div>
+            <p class="text-2xl font-extrabold text-slate-900">3.64</p>
+            <p class="text-xs text-slate-500">IPK / 4.00 (Polsri)</p>
+          </div>
+          <div>
+            <p class="text-2xl font-extrabold text-slate-900">5+</p>
+            <p class="text-xs text-slate-500">Proyek Data & Sistem</p>
+          </div>
+          <div>
+            <p class="text-2xl font-extrabold text-slate-900">7+</p>
+            <p class="text-xs text-slate-500">Sertifikasi IT & Data</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOTO PROFIL -->
+      <div class="md:col-span-5 flex justify-center">
+        <div class="relative w-72 h-72 md:w-80 md:h-80">
+          <div class="absolute inset-0 bg-gradient-to-tr from-blue-600 to-cyan-400 rounded-3xl rotate-6 opacity-20"></div>
+          <img src="foto-full.png" alt="Foto M. Dzikron Al-Idzati"
+               onerror="this.src='https://ui-avatars.com/api/?name=M+Dzikron&background=2563eb&color=fff&size=400'"
+               class="relative w-full h-full object-cover rounded-3xl shadow-xl border-4 border-white bg-slate-200" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENGALAMAN & PENDIDIKAN -->
+  <section id="pengalaman" class="py-20 px-6 bg-white border-y border-slate-200/80">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <p class="text-sm font-bold text-blue-600 uppercase tracking-wider">Latar Belakang</p>
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Pengalaman & Pendidikan</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Pengalaman Kerja -->
+        <div class="p-8 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-blue-300 transition">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+            <span class="px-3 py-1 text-xs font-semibold bg-blue-100 text-blue-700 rounded-full">Pengalaman Magang</span>
+            <span class="text-xs font-medium text-slate-500">Feb 2025 – Mei 2025</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Staff K3L & KAM (Data & System Analyst Intern)</h3>
+          <p class="text-sm font-semibold text-blue-600 mt-1">PT PLN (Persero) UID S2JB – Palembang</p>
+          <ul class="mt-4 space-y-2.5 text-sm text-slate-600 list-disc list-inside leading-relaxed">
+            <li>Merancang dan mengembangkan aplikasi monitoring APAR & Kotak P3K berbasis QR Code untuk transformasi inspeksi manual ke digital.</li>
+            <li>Mengolah, memvalidasi, dan menyajikan laporan analitis rekapitulasi kondisi alat K3L/HSSE secara berkala.</li>
+            <li>Melakukan analisis kebutuhan sistem serta pengelolaan basis data aset K3L secara <em>real-time</em>.</li>
+            <li>Berhasil mempercepat durasi inspeksi rutin aset dan mengeliminasi kesalahan pencatatan manual.</li>
+          </ul>
+        </div>
+
+        <!-- Pendidikan -->
+        <div class="p-8 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-blue-300 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 text-xs font-semibold bg-emerald-100 text-emerald-700 rounded-full">Pendidikan</span>
+              <span class="text-xs font-medium text-slate-500">2022 – 2026</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">Sarjana Terapan Komputer (S.Tr.Kom.)</h3>
+            <p class="text-sm font-semibold text-blue-600 mt-1">Politeknik Negeri Sriwijaya (Polsri) – D4 Manajemen Informatika</p>
+            <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+              Lulus dengan <strong>IPK 3.64 / 4.00</strong>. Fokus studi mencakup analisis data, perancangan sistem informasi, basis data relasional, dan pemodelan proses bisnis.
+            </p>
+          </div>
+          <div class="mt-6 p-4 rounded-xl bg-white border border-slate-200">
+            <p class="text-xs font-bold text-slate-500 uppercase">Proyek Skripsi</p>
+            <p class="text-sm font-semibold text-slate-800 mt-1">
+              Aplikasi Pengaduan & Penanganan Kasus KDRT Menggunakan Metode Cosine Similarity – DPPKBPPPA Kota Prabumulih.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYEK PORTOFOLIO -->
+  <section id="proyek" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-sm font-bold text-blue-600 uppercase tracking-wider">Portofolio Pilihan</p>
+          <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Proyek Analisis Data & Sistem</h2>
+        </div>
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2" id="filter-buttons">
+          <button onclick="filterProjects('all', this)" class="filter-btn px-4 py-2 text-xs font-semibold rounded-lg bg-slate-900 text-white transition">Semua (5)</button>
+          <button onclick="filterProjects('data', this)" class="filter-btn px-4 py-2 text-xs font-semibold rounded-lg bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition">Data Analytics (3)</button>
+          <button onclick="filterProjects('system', this)" class="filter-btn px-4 py-2 text-xs font-semibold rounded-lg bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition">System & App (2)</button>
+        </div>
+      </div>
+
+      <div class="space-y-8" id="project-grid">
+
+        <!-- PROYEK 1: SHOPEDIA -->
+        <div class="project-card data bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col lg:flex-row">
+          <div class="lg:w-5/12 bg-slate-100 p-4 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-200">
+            <img src="project-images/shopedia.png" alt="Grafik Analisis Shopedia"
+                 onerror="this.src='project-images/shopedia.png'"
+                 class="w-full h-full rounded-xl bg-white p-2 shadow-sm" />
+          </div>
+          <div class="lg:w-7/12 p-6 md:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                <span class="px-3 py-1 text-xs font-bold bg-blue-50 text-blue-700 rounded-md">Data Analytics • E-Commerce</span>
+                <span class="text-xs font-semibold text-slate-400">5.000 Data Transaksi</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900">Shopedia: E-Commerce Revenue Leakage & Customer RFM Segmentation</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Analisis deskriptif dan diagnostik terhadap 5.000 catatan transaksi historis (Jan–Sep 2023) untuk mengidentifikasi akar penyebab kebocoran pendapatan akibat pembatalan pesanan serta mengoptimalkan anggaran promosi melalui segmentasi pelanggan.
+              </p>
+              <div class="mt-4 grid sm:grid-cols-2 gap-3 text-xs">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <p class="font-bold text-slate-900 mb-1.5">Temuan utama</p>
+                  <ul class="space-y-1 text-slate-600 list-disc list-inside">
+                    <li>Pembatalan <strong>COD capai 47.2%</strong> (jauh di atas E-Wallet 17.1% & Transfer 16.3%).</li>
+                    <li>Segmen <strong>Champions (15% user)</strong> menyumbang <strong>52% GMV</strong> (Validasi Pareto).</li>
+                    <li><em>Discount Hunters</em> (45% user) hanya beri 22% GMV & cepat <em>churn</em>.</li>
+                  </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100">
+                  <p class="font-bold text-blue-900 mb-1.5">Rekomendasi bisnis</p>
+                  <ul class="space-y-1 text-slate-700 list-disc list-inside">
+                    <li>Batasan COD maks Rp 1 Juta + DP 10% diproyeksikan <strong>hemat biaya retur 30%</strong>.</li>
+                    <li>Realokasi <strong>30% budget promosi</strong> ke program VIP loyalitas <em>Champions</em>.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">Python</span>
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">Pandas</span>
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">Seaborn & Matplotlib</span>
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">SQL</span>
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">RFM Segmentation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROYEK 2: MANDIRI ANALYTICS -->
+        <div class="project-card data bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col lg:flex-row">
+          <div class="lg:w-5/12 bg-slate-100 p-4 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-200">
+            <img src="project-images/mandiri.png" alt="Grafik Analisis Mandiri"
+                 onerror="this.src='project-images/mandiri.png'"
+                 class="w-full h-full rounded-xl bg-white p-2 shadow-sm" />
+          </div>
+          <div class="lg:w-7/12 p-6 md:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                <span class="px-3 py-1 text-xs font-bold bg-blue-50 text-blue-700 rounded-md">Data Analytics • Banking</span>
+                <span class="text-xs font-semibold text-slate-400">12.000+ Akun Ritel</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900">Mandiri Analytics: Retail Consumer Portfolio & Credit Risk</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Analisis portofolio perbankan ritel terhadap 12.000+ rekening nasabah untuk memantau pola gagal bayar, rasio kredit macet (NPL), distribusi skor FICO, serta peluang konversi Dana Pihak Ketiga (DPK).
+              </p>
+              <div class="mt-4 grid sm:grid-cols-2 gap-3 text-xs">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <p class="font-bold text-slate-900 mb-1.5">Temuan utama</p>
+                  <ul class="space-y-1 text-slate-600 list-disc list-inside">
+                    <li>Saldo &lt;Rp 1 Juta memiliki risiko akun pasif (dormant) <strong>68.4%</strong>.</li>
+                    <li>Terdeteksi <strong>Rp 82,5 Miliar</strong> dana mengendap (<em>idle funds</em>) di segmen <em>Affluent</em> dengan potensi konversi <strong>78%</strong>.</li>
+                  </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100">
+                  <p class="font-bold text-blue-900 mb-1.5">Rekomendasi bisnis</p>
+                  <ul class="space-y-1 text-slate-700 list-disc list-inside">
+                    <li>Kampanye bebas biaya admin bersyarat diproyeksikan tekan rasio dormant <strong>25%</strong>.</li>
+                    <li>Pemicu penawaran deposito otomatis untuk percepat pertumbuhan dana ritel.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">Python</span>
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">SQL</span>
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">Excel Advanced</span>
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">Credit Risk Profiling</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROYEK 3: TELCO ANALYTICS -->
+        <div class="project-card data bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col lg:flex-row">
+          <div class="lg:w-5/12 bg-slate-100 p-4 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-200">
+            <img src="project-images/telco.png" alt="Grafik Analisis Telco"
+                 onerror="this.src='project-images/telco.png'"
+                 class="w-full h-full rounded-xl bg-white p-2 shadow-sm" />
+          </div>
+          <div class="lg:w-7/12 p-6 md:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                <span class="px-3 py-1 text-xs font-bold bg-blue-50 text-blue-700 rounded-md">Data Analytics • Telekomunikasi</span>
+                <span class="text-xs font-semibold text-slate-400">8.500+ Pelanggan Broadband</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900">Telco Analytics: Household Internet Retention & Churn Delay</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Analisis 8.500+ data tagihan internet rumah tangga wilayah Sumbagsel untuk mengidentifikasi korelasi keterlambatan pembayaran terhadap tingkat berhenti berlangganan (<em>churn</em>).
+              </p>
+              <div class="mt-4 grid sm:grid-cols-2 gap-3 text-xs">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <p class="font-bold text-slate-900 mb-1.5">Temuan utama</p>
+                  <ul class="space-y-1 text-slate-600 list-disc list-inside">
+                    <li>Telat bayar &gt;30 hari memicu lonjakan <em>churn</em> ke <strong>84.6%</strong> (vs 4.2% tepat waktu).</li>
+                    <li>Metode <strong>Bank Auto-Debit</strong> capai retensi 12 bulan tertinggi di <strong>91.5%</strong> (vs 41.0% bayar manual).</li>
+                  </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100">
+                  <p class="font-bold text-blue-900 mb-1.5">Rekomendasi bisnis</p>
+                  <ul class="space-y-1 text-slate-700 list-disc list-inside">
+                    <li>Diskon tagihan 5% untuk pengguna Auto-Debit diproyeksikan naikkan retensi <strong>28%</strong>.</li>
+                    <li>Jadwal pengingat otomatis SMS/WhatsApp (H-3) guna cegah telat &gt;15 hari.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">Python</span>
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">SQL</span>
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">Seaborn</span>
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">Churn Analytics</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROYEK 4: APLIKASI KDRT (ILUSTRASI ALUR SISTEM) -->
+        <div class="project-card system bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col lg:flex-row">
+          <div class="lg:w-5/12 p-4 flex items-center justify-center phone-showcase">
+            <div class="flex flex-wrap justify-center gap-3">
+              <div class="phone-mockup">
+                <img src="project-images/login kdrt.jpg" alt="Login Aplikasi KDRT" />
+              </div>
+              <div class="phone-mockup">
+                <img src="project-images/kdrt.jpg" alt="Tampilan Aplikasi KDRT" />
+              </div>
+            </div>
+          </div>
+          <div class="lg:w-7/12 p-6 md:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                <span class="px-3 py-1 text-xs font-bold bg-indigo-50 text-indigo-700 rounded-md">System & App • Proyek Skripsi (2026)</span>
+                <span class="text-xs font-semibold text-slate-400">DPPKBPPPA Kota Prabumulih</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900">Aplikasi Pengaduan & Penanganan Kasus KDRT</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Berperan sebagai <strong>Lead Developer & Data Modeler</strong>. Menganalisis alur proses bisnis penanganan kasus KDRT serta merancang arsitektur basis data untuk mengintegrasikan pengaduan masyarakat secara aman dan terstruktur.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-xs text-slate-600 list-disc list-inside bg-slate-50 p-4 rounded-xl border border-slate-200/70">
+                <li>Mengembangkan aplikasi mobile berbasis <strong>React Native & Expo</strong> dengan metode <em>Cosine Similarity</em> untuk membantu pengkategorian kasus.</li>
+                <li>Menyusun data rekapitulasi laporan kasus guna mendukung evaluasi kinerja layanan dan pengambilan keputusan berbasis data bagi instansi.</li>
+              </ul>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">React Native</span>
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">Expo</span>
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">Cosine Similarity</span>
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">Database Design</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROYEK 5: MONITORING APAR PLN (ILUSTRASI ALUR SISTEM) -->
+        <div class="project-card system bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col lg:flex-row">
+          <div class="lg:w-5/12 p-4 flex items-center justify-center phone-showcase">
+            <div class="flex flex-wrap justify-center gap-3">
+              <div class="phone-mockup">
+                <img src="project-images/scansafe.jpeg" alt="Scan QR APAR" />
+              </div>
+              <div class="phone-mockup">
+                <img src="project-images/scansafe2.jpeg" alt="Laporan Monitoring APAR" />
+              </div>
+            </div>
+          </div>
+          <div class="lg:w-7/12 p-6 md:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                <span class="px-3 py-1 text-xs font-bold bg-indigo-50 text-indigo-700 rounded-md">System & App • Magang PT PLN (2025)</span>
+                <span class="text-xs font-semibold text-slate-400">PT PLN (Persero) UID S2JB</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900">Aplikasi Digitalisasi Monitoring APAR & Kotak P3K</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Berperan sebagai <strong>System Analyst & Developer</strong>. Mentransformasi proses inspeksi aset keselamatan kerja (K3L/HSSE) dari pencatatan kertas manual menjadi sistem digital berbasis QR Code.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-xs text-slate-600 list-disc list-inside bg-slate-50 p-4 rounded-xl border border-slate-200/70">
+                <li>Mengintegrasikan pengelolaan basis data aset dengan sistem pelaporan analitis berkala untuk tim manajemen K3L.</li>
+                <li>Berhasil mempercepat durasi inspeksi rutin aset dan mengeliminasi risiko kesalahan pencatatan data manual.</li>
+              </ul>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">React Native</span>
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">QR Code</span>
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">System Analysis</span>
+              <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">Data Reporting</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- KEAHLIAN -->
+  <section id="keahlian" class="py-20 px-6 bg-white border-y border-slate-200/80">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <p class="text-sm font-bold text-blue-600 uppercase tracking-wider">Kompetensi</p>
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Keahlian Teknis & Tools</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <h3 class="text-base font-bold text-slate-900 mb-4">Data Analysis & Visualization</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg">Python (Pandas, NumPy)</span>
+            <span class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg">Seaborn & Matplotlib</span>
+            <span class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg">Excel (Pivot, XLOOKUP)</span>
+            <span class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg">Tableau</span>
+            <span class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg">Data Cleaning & EDA</span>
+            <span class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg">RFM & Churn Analysis</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <h3 class="text-base font-bold text-slate-900 mb-4">Database & System Analysis</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg">SQL (MySQL / PostgreSQL)</span>
+            <span class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg">MongoDB</span>
+            <span class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg">Database Schema Design</span>
+            <span class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg">System Requirements</span>
+            <span class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg">UML & Flowchart</span>
+            <span class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg">Business Process Modeling</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <h3 class="text-base font-bold text-slate-900 mb-4">Development & Soft Skills</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg">React Native & Expo</span>
+            <span class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg">JavaScript</span>
+            <span class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg">Git & GitHub</span>
+            <span class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg">Analytical Thinking</span>
+            <span class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg">Problem Solving</span>
+            <span class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg">Public Speaking</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERTIFIKASI -->
+  <section id="sertifikasi" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <p class="text-sm font-bold text-blue-600 uppercase tracking-wider">Kredensial</p>
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Sertifikasi & Pelatihan</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-5 bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+          <p class="text-xs font-bold text-blue-600">BNSP (Penyelenggara: Polsri)</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">Sertifikasi Kompetensi System Analyst</p>
+        </div>
+        <div class="p-5 bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+          <p class="text-xs font-bold text-blue-600">YEC.co.id</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">Sertifikasi Pelatihan Data Analyst (Persiapan BNSP)</p>
+        </div>
+        <div class="p-5 bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+          <p class="text-xs font-bold text-blue-600">Cisco Networking Academy</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">Data Analytics Essentials</p>
+        </div>
+        <div class="p-5 bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+          <p class="text-xs font-bold text-blue-600">Cisco Networking Academy</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">Python Essentials 2</p>
+        </div>
+        <div class="p-5 bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+          <p class="text-xs font-bold text-blue-600">MongoDB</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">From Relational Model (SQL) to MongoDB Document Model</p>
+        </div>
+        <div class="p-5 bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+          <p class="text-xs font-bold text-blue-600">IBM SkillsBuild</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">Data Fundamentals</p>
+        </div>
+        <div class="p-5 bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+          <p class="text-xs font-bold text-blue-600">IBM SkillsBuild</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">Getting Started With Data</p>
+        </div>
+        <div class="p-5 bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+          <p class="text-xs font-bold text-blue-600">Jurusan MI Polsri</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">Workshop Public Speaking</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK / FOOTER -->
+  <footer id="kontak" class="bg-slate-900 text-white py-16 px-6">
+    <div class="max-w-4xl mx-auto text-center space-y-6">
+      <h2 class="text-3xl font-extrabold">Hubungi Saya</h2>
+      <p class="text-slate-400 text-sm md:text-base max-w-xl mx-auto">
+        Tertarik untuk berdiskusi lebih lanjut atau membahas peluang kerja sama? Silakan hubungi saya melalui salah satu kanal di bawah ini.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 pt-2">
+        <a href="mailto:mdzkrn24@gmail.com" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-xl text-sm font-semibold transition">
+          Email: mdzkrn24@gmail.com
+        </a>
+        <a href="https://wa.me/62895634466695" target="_blank" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 rounded-xl text-sm font-semibold transition">
+          WhatsApp: 0895-6344-66695
+        </a>
+        <a href="https://linkedin.com/in/m-dzikron-al-idzati" target="_blank" class="px-6 py-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-sm font-semibold transition">
+          LinkedIn
+        </a>
+      </div>
+      <p class="text-xs text-slate-500 pt-8 border-t border-slate-800">
+        &copy; 2026 M. Dzikron Al-Idzati, S.Tr.Kom. • Prabumulih, Sumatera Selatan.
+      </p>
+    </div>
+  </footer>
+
+  <!-- SCRIPT FILTER PROYEK -->
+  <script>
+    if ('IntersectionObserver' in window) {
+      document.body.classList.add('motion-ready');
+      const motionObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+      document.querySelectorAll('.project-card, #pengalaman .grid > div, #keahlian .grid > div, #sertifikasi .grid > div').forEach((card, index) => {
+        card.classList.add('motion-card');
+        card.style.transitionDelay = `${Math.min(index % 4, 3) * 70}ms`;
+        motionObserver.observe(card);
+      });
+      document.querySelectorAll('section > .max-w-6xl > div:first-child, #kontak > div > h2').forEach(section => {
+        section.classList.add('motion-section');
+        motionObserver.observe(section);
+      });
+    }
+
+    function filterProjects(category, btn) {
+      const cards = document.querySelectorAll('.project-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      buttons.forEach(b => {
+        b.classList.remove('bg-slate-900', 'text-white');
+        b.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+      });
+      btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+      btn.classList.add('bg-slate-900', 'text-white');
+
+      cards.forEach(card => {
+        card.hidden = category !== 'all' && !card.classList.contains(category);
+      });
+    }
+  </script>
+</body>
+</html>
