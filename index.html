@@ -15,9 +15,11 @@
     }
     /* Refined portfolio cards and restrained motion */
     :root{--portfolio-navy:#10233f;--portfolio-blue:#2563eb;--portfolio-ink:#172a45;--portfolio-muted:#5d6d83;--portfolio-line:#dce5ef;--portfolio-wash:#f4f8fd}
-    html{scroll-padding-top:88px}
+    html{scroll-padding-top:96px}
     body{background:linear-gradient(180deg,#f8fbff 0,#fff 38rem);color:var(--portfolio-ink)}
-    .glass-nav{box-shadow:0 5px 24px rgba(16,35,63,.045)}
+    .glass-nav{position:fixed;top:16px;left:50%;width:min(100% - 32px,1050px);transform:translateX(-50%) scale(1);transform-origin:top center;border:1px solid rgba(220,229,239,.78);border-radius:999px;background:rgba(255,255,255,.72);box-shadow:0 8px 30px rgba(16,35,63,.07);transition:top .35s cubic-bezier(.2,.7,.2,1),transform .4s cubic-bezier(.2,.7,.2,1),background .35s,box-shadow .35s,border-color .35s}
+    .glass-nav.is-scrolled{top:10px;transform:translateX(-50%) scale(.94);background:rgba(255,255,255,.94);border-color:rgba(220,229,239,.95);box-shadow:0 12px 36px rgba(16,35,63,.14)}
+    .glass-nav>div{height:60px}
     #tentang{position:relative;isolation:isolate;overflow:hidden}
     #tentang:before{content:"";position:absolute;z-index:-1;width:420px;height:420px;top:60px;right:-145px;border:1px solid rgba(37,99,235,.09);border-radius:50%;box-shadow:0 0 0 34px rgba(37,99,235,.025),0 0 0 68px rgba(37,99,235,.02)}
     #tentang img{box-shadow:0 25px 65px rgba(16,35,63,.18);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
@@ -28,8 +30,14 @@
     #keahlian .grid>div{background:linear-gradient(155deg,#fff,#f7faff)}
     #keahlian .grid>div span{transition:transform .2s,border-color .2s,color .2s}
     #keahlian .grid>div span:hover{transform:translateY(-2px);border-color:#93b4ec;color:#1d4ed8}
-    #sertifikasi .grid>div{min-height:120px;display:flex;flex-direction:column;justify-content:center;padding:20px 19px}
+    #sertifikasi .grid>div{min-height:0;display:flex;flex-direction:column;justify-content:flex-start;padding:0}
     #sertifikasi .grid>div p:last-child{line-height:1.5}
+    .certificate-image-placeholder{aspect-ratio:1.42;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;border-bottom:1px solid #e6edf5;background:linear-gradient(145deg,#f4f8fd,#eaf1fa);color:#64748b;text-align:center}
+    .certificate-image-placeholder span{font-size:13px;font-weight:700;color:#475569}
+    .certificate-image-placeholder code{font-size:10px;color:#64748b;overflow-wrap:anywhere}
+    .certificate-image{display:block;width:100%;height:190px;object-fit:contain;padding:10px;border-bottom:1px solid #e6edf5;background:#f4f8fd}
+    .certificate-image{display:block;width:100%;aspect-ratio:1.42;object-fit:contain;padding:10px;background:#f4f8fd;border-bottom:1px solid #e6edf5}
+    .certificate-details{padding:16px 18px 18px}
     #project-grid{display:grid;gap:24px}
     .project-card[hidden]{display:none!important}
     .project-card{position:relative;isolation:isolate;display:grid!important;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:stretch;border:1px solid #dce5ef!important;border-radius:22px!important;background:#fff;box-shadow:0 10px 30px rgba(16,35,63,.055)!important;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .3s!important}
@@ -73,14 +81,56 @@
     @keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
     #tentang .md\:col-span-5>div{animation:softFloat 6s ease-in-out infinite}
     @media(max-width:1023px){.project-card{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}.project-card>div:last-child{padding:24px!important}.project-card>div:first-child{padding:18px!important}.project-card>div:last-child>div:first-child>div.grid{grid-template-columns:1fr!important}}
-    @media(max-width:767px){.project-card{grid-template-columns:1fr}.project-card>div:first-child{min-height:0!important;border-right:0!important;border-bottom:1px solid #e6edf5!important;padding:20px!important}.project-card>div:first-child img{height:auto;max-height:320px}.project-card.system>div:first-child{min-height:280px!important}.project-card>div:last-child{padding:23px!important}.project-card>div:last-child>div:first-child>div.grid{grid-template-columns:1fr!important}.project-card>div:last-child>div:last-child{margin-top:16px!important}.project-card:hover{transform:translateY(-2px)!important}#tentang:before{width:270px;height:270px;right:-170px;top:150px}}
+    @media(max-width:767px){.glass-nav{top:10px;width:calc(100% - 24px)}.glass-nav>div{height:56px;padding-left:16px;padding-right:16px}.glass-nav a:first-child{font-size:16px}.glass-nav>a:last-child{padding:9px 12px;font-size:12px}.project-card{grid-template-columns:1fr}.project-card>div:first-child{min-height:0!important;border-right:0!important;border-bottom:1px solid #e6edf5!important;padding:20px!important}.project-card>div:first-child img{height:auto;max-height:320px}.project-card.system>div:first-child{min-height:280px!important}.project-card>div:last-child{padding:23px!important}.project-card>div:last-child>div:first-child>div.grid{grid-template-columns:1fr!important}.project-card>div:last-child>div:last-child{margin-top:16px!important}.project-card:hover{transform:translateY(-2px)!important}#tentang:before{width:270px;height:270px;right:-170px;top:150px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}body.motion-ready .motion-card,body.motion-ready .motion-section{opacity:1;transform:none}}
+
+    /* Sky blue, white, and a restrained hot-pink accent */
+    :root{--portfolio-navy:#123b5d;--portfolio-blue:#168fc5;--portfolio-ink:#19364d;--portfolio-muted:#60798c;--portfolio-line:#d9eaf3;--portfolio-wash:#eff9fd;--portfolio-pink:#ec4899}
+    body{background:linear-gradient(180deg,#eaf8ff 0,#f7fcff 34rem,#fff 70rem);color:#19364d}
+    .glass-nav{border-color:rgba(186,225,242,.82);background:rgba(255,255,255,.82);box-shadow:0 12px 34px rgba(27,113,151,.09)}
+    .glass-nav.is-scrolled{background:rgba(255,255,255,.96);border-color:#cde8f4;box-shadow:0 14px 38px rgba(27,113,151,.15)}
+    #tentang{padding-top:10rem}
+    #tentang:before{border-color:rgba(22,143,197,.15);box-shadow:0 0 0 34px rgba(22,143,197,.035),0 0 0 68px rgba(236,72,153,.025)}
+    #tentang h1{max-width:760px;letter-spacing:-.045em;line-height:1.14}
+    #tentang h1 span{color:#168fc5}
+    #tentang p strong{color:#234b66}
+    #tentang .md\:col-span-5>div>div{background:linear-gradient(135deg,#74d2f2,#ec4899)!important}
+    #tentang img{border-radius:2rem;box-shadow:0 28px 70px rgba(24,113,151,.22)}
+    #tentang .border-t{border-color:#cfe5f0}
+    #pengalaman,#keahlian{background:#f4fbfe}
+    #pengalaman,#keahlian{border-color:#dcecf4}
+    #pengalaman .grid>div,#keahlian .grid>div,#sertifikasi .grid>div{border-color:#deebf2;background-color:#fff}
+    #pengalaman .grid>div:before,#keahlian .grid>div:before,#sertifikasi .grid>div:before{background:linear-gradient(90deg,#38bdf8,#168fc5,#ec4899);opacity:.9}
+    #pengalaman .grid>div:hover,#keahlian .grid>div:hover,#sertifikasi .grid>div:hover{border-color:#a9dcef}
+    #keahlian .grid>div{background:linear-gradient(155deg,#fff,#f3fbff)}
+    #keahlian .grid>div span{background:#fff}
+    .project-card{border-color:#d8eaf3!important;box-shadow:0 12px 34px rgba(22,104,143,.075)!important}
+    .project-card:after{background:linear-gradient(90deg,#38bdf8,#168fc5 58%,#ec4899)}
+    .project-card:hover{border-color:#a9dcef!important;box-shadow:0 24px 54px rgba(22,104,143,.15)!important}
+    .project-card>div:first-child{border-color:#deedf4!important;background:linear-gradient(145deg,#e8f8ff,#dff3fb)!important}
+    .project-card>div:last-child>div:first-child>div:first-child>span:first-child{background:#e8f7fd;color:#0879a8}
+    .project-card>div:last-child>div:first-child>div:first-child>div:first-child>span:first-child{background:#e8f7fd;color:#0879a8}
+    .project-card>div:last-child>div:first-child>div.grid>div:last-child{background:#eefaff;border-color:#d3eff9}
+    .project-card>div:last-child>div:first-child>div.grid>div>p:first-child:before{background:#168fc5;box-shadow:0 0 0 4px #d9f3fd}
+    .project-card>div:last-child>div:last-child span:hover{background:#eaf8ff;border-color:#b9e4f3;color:#0879a8}
+    .project-card.system>div:first-child{background:linear-gradient(145deg,#dff5ff,#bfeafa)!important}
+    .phone-mockup{border-color:#19364d;box-shadow:0 16px 36px rgba(25,54,77,.24)}
+    .certificate-image{background:#f0f9fd;border-color:#deedf4}
+    #kontak{background:linear-gradient(120deg,#10233f,#172f52)}
+    #kontak:before{border-color:rgba(125,220,255,.3);box-shadow:0 0 0 32px rgba(125,220,255,.055),0 0 0 64px rgba(236,72,153,.055)}
+    #kontak a[href^="mailto:"]{background:#168fc5}
+    #kontak a[href^="mailto:"]:hover{background:#0879a8}
+    #kontak a[href^="https://wa.me/"]{background:#059669}
+    #kontak a[href^="https://wa.me/"]:hover{background:#047857}
+    #tentang h1 span{color:#2563eb}
+    .filter-btn.bg-slate-900{background:#168fc5!important}
+    @media(max-width:767px){#tentang{padding-top:8rem}}
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
 
   <!-- NAVBAR -->
-  <nav class="glass-nav fixed top-0 w-full z-50 border-b border-slate-200/80">
+  <nav class="glass-nav z-50" aria-label="Navigasi utama">
     <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
       <a href="#" class="text-lg font-extrabold tracking-tight text-slate-900">
         Dzikron<span class="text-blue-600">.data</span>
@@ -116,7 +166,7 @@
           <a href="#proyek" class="px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-xl shadow-md transition">
             Lihat Portofolio Proyek
           </a>
-          <a href="CV-Dzikron.pdf" target="_blank" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-sm font-semibold rounded-xl transition flex items-center gap-2">
+          <a href="CV_M_Dzikron_Al_Idzati.pdf" target="_blank" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-sm font-semibold rounded-xl transition flex items-center gap-2">
             <span>Unduh CV (PDF)</span>
           </a>
         </div>
@@ -479,37 +529,55 @@
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="p-5 bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
-          <p class="text-xs font-bold text-blue-600">BNSP (Penyelenggara: Polsri)</p>
-          <p class="text-sm font-bold text-slate-900 mt-1">Sertifikasi Kompetensi System Analyst</p>
+        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+          <img class="certificate-image" src="sertifikat/.jpg" alt="Sertifikat Kompetensi System Analyst">
+          <div class="certificate-details"><p class="text-xs font-bold text-blue-600">BNSP (Penyelenggara: Polsri)</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">Sertifikasi Kompetensi System Analyst</p></div>
         </div>
-        <div class="p-5 bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
-          <p class="text-xs font-bold text-blue-600">YEC.co.id</p>
-          <p class="text-sm font-bold text-slate-900 mt-1">Sertifikasi Pelatihan Data Analyst (Persiapan BNSP)</p>
+        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+          <img class="certificate-image" src="sertifikat/Data Analyst.jpg" alt="Sertifikat Pelatihan Data Analyst">
+          <div class="certificate-details"><p class="text-xs font-bold text-blue-600">YEC.co.id</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">Sertifikasi Pelatihan Data Analyst (Persiapan BNSP)</p></div>
         </div>
-        <div class="p-5 bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
-          <p class="text-xs font-bold text-blue-600">Cisco Networking Academy</p>
-          <p class="text-sm font-bold text-slate-900 mt-1">Data Analytics Essentials</p>
+        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+          <img class="certificate-image" src="sertifikat/Data Analytics Essentials Cisco Certificate_page-0001.jpg" alt="Sertifikat Data Analytic Essentials">
+          <div class="certificate-details"><p class="text-xs font-bold text-blue-600">Cisco Networking Academy</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">Data Analytics Essentials</p></div>
         </div>
-        <div class="p-5 bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
-          <p class="text-xs font-bold text-blue-600">Cisco Networking Academy</p>
-          <p class="text-sm font-bold text-slate-900 mt-1">Python Essentials 2</p>
+        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+          <img class="certificate-image" src="sertifikat/Python Essentials 2 Cisco Certificate_page-0001.jpg" alt="Sertifikat Python Essentials 2">
+          <div class="certificate-details"><p class="text-xs font-bold text-blue-600">Cisco Networking Academy</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">Python Essentials 2</p></div>
         </div>
-        <div class="p-5 bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
-          <p class="text-xs font-bold text-blue-600">MongoDB</p>
-          <p class="text-sm font-bold text-slate-900 mt-1">From Relational Model (SQL) to MongoDB Document Model</p>
+        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+          <img class="certificate-image" src="sertifikat/From Relational Model (SQL) to MongoDBs Certificate_page-0001.jpg" alt="Sertifikat From Relational Model (SQL) to MongoDB Document Model">
+          <div class="certificate-details"><p class="text-xs font-bold text-blue-600">MongoDB</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">From Relational Model (SQL) to MongoDB Document Model</p></div>
         </div>
-        <div class="p-5 bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
-          <p class="text-xs font-bold text-blue-600">IBM SkillsBuild</p>
-          <p class="text-sm font-bold text-slate-900 mt-1">Data Fundamentals</p>
+        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+          <img class="certificate-image" src="sertifikat/Data Fundamentals IBM Certificate_page-0001.jpg" alt="Sertifikat Data Fundamentals">
+          <div class="certificate-details"><p class="text-xs font-bold text-blue-600">IBM SkillsBuild</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">Data Fundamentals</p></div>
         </div>
-        <div class="p-5 bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
-          <p class="text-xs font-bold text-blue-600">IBM SkillsBuild</p>
-          <p class="text-sm font-bold text-slate-900 mt-1">Getting Started With Data</p>
+        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+          <img class="certificate-image" src="sertifikat/Getting Started with Data IBM Certificate_page-0001.jpg" alt="Sertifikat Getting Started With Data">
+          <div class="certificate-details"><p class="text-xs font-bold text-blue-600">IBM SkillsBuild</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">Getting Started With Data</p></div>
         </div>
-        <div class="p-5 bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
-          <p class="text-xs font-bold text-blue-600">Jurusan MI Polsri</p>
-          <p class="text-sm font-bold text-slate-900 mt-1">Workshop Public Speaking</p>
+        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+          <img class="certificate-image" src="sertifikat/Sertifikat Workshop Public Speaking_page-0001.jpg" alt="Sertifikat Workshop Public Speaking">
+          <div class="certificate-details"><p class="text-xs font-bold text-blue-600">Jurusan MI Polsri</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">Workshop Public Speaking</p></div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+          <img class="certificate-image" src="sertifikat/Sertifikat Data Querying Basics_page-0001 (1).jpg" alt="Sertifikat Data Querying Basics - SQL">
+          <div class="certificate-details"><p class="text-xs font-bold text-blue-600">InfluxData</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">Data Querying Basics - SQL</p></div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+          <img class="certificate-image" src="sertifikat/IntrotoDataScienceUpdate20261212-20-8gn8go_page-0001.jpg" alt="Sertifikat Introduction to Data Science">
+          <div class="certificate-details"><p class="text-xs font-bold text-blue-600">Cisco Networking Academy</p>
+          <p class="text-sm font-bold text-slate-900 mt-1">Introduction to Data Science</p></div>
         </div>
       </div>
     </div>
@@ -541,6 +609,11 @@
 
   <!-- SCRIPT FILTER PROYEK -->
   <script>
+    const floatingNav = document.querySelector('.glass-nav');
+    const updateFloatingNav = () => floatingNav.classList.toggle('is-scrolled', window.scrollY > 24);
+    updateFloatingNav();
+    window.addEventListener('scroll', updateFloatingNav, { passive: true });
+
     if ('IntersectionObserver' in window) {
       document.body.classList.add('motion-ready');
       const motionObserver = new IntersectionObserver((entries, observer) => {
