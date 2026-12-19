@@ -117,6 +117,19 @@
     .project-card.system>div:first-child{background:linear-gradient(145deg,#dff5ff,#bfeafa)!important}
     .phone-mockup{border-color:#19364d;box-shadow:0 16px 36px rgba(25,54,77,.24)}
     .certificate-image{background:#f0f9fd;border-color:#deedf4}
+    .certificate-card{cursor:zoom-in}
+    .certificate-preview{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(10,28,46,.72);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+    .certificate-preview.is-open{opacity:1;visibility:visible}
+    .certificate-preview-panel{position:relative;width:min(94vw,1000px);max-height:92vh;padding:18px;border:1px solid rgba(255,255,255,.65);border-radius:20px;background:#f7fbfe;box-shadow:0 30px 90px rgba(0,0,0,.35);transform:scale(.96);transition:transform .2s}
+    .certificate-preview.is-open .certificate-preview-panel{transform:scale(1)}
+    .certificate-preview-image{display:block;width:100%;height:min(74vh,760px);object-fit:contain;border-radius:10px;background:#eaf5fb}
+    .certificate-preview-caption{margin:12px 50px 0;text-align:center;color:#19364d;font-size:14px;font-weight:700}
+    .certificate-preview-close,.certificate-preview-nav{position:absolute;z-index:1;display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid #d6e6ef;border-radius:50%;background:#fff;color:#19364d;line-height:1;box-shadow:0 4px 14px rgba(16,35,63,.12);cursor:pointer}
+    .certificate-preview-close{top:12px;right:12px;font-family:Arial,sans-serif;font-size:25px;font-weight:400;line-height:1;transform:none}
+    .certificate-preview-nav{top:50%;transform:translateY(-50%)}
+    .certificate-preview-prev{left:12px}.certificate-preview-next{right:12px}
+    .certificate-preview-count{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);padding:5px 10px;border-radius:99px;background:rgba(16,35,63,.78);color:white;font-size:12px}
+    @media(max-width:600px){.certificate-preview{padding:12px}.certificate-preview-panel{padding:10px;border-radius:14px}.certificate-preview-image{height:70vh}.certificate-preview-close,.certificate-preview-nav{width:36px;height:36px}.certificate-preview-prev{left:6px}.certificate-preview-next{right:6px}}
     #kontak{background:linear-gradient(120deg,#10233f,#172f52)}
     #kontak:before{border-color:rgba(125,220,255,.3);box-shadow:0 0 0 32px rgba(125,220,255,.055),0 0 0 64px rgba(236,72,153,.055)}
     #kontak a[href^="mailto:"]{background:#168fc5}
@@ -546,52 +559,52 @@
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
-          <img class="certificate-image" src="sertifikat/.jpg" alt="Sertifikat Kompetensi System Analyst">
+        <div class="certificate-card bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition" tabindex="0" role="button" aria-label="Pratinjau Sertifikasi Kompetensi System Analyst" data-preview-title="Sertifikasi Kompetensi System Analyst" data-preview-pages="sertifikat/Sertifikat BNSP System Analyst_page-0001.jpg|sertifikat/Sertifikat BNSP System Analyst_page-0002.jpg">
+          <img class="certificate-image" src="sertifikat/Sertifikat BNSP System Analyst_page-0001.jpg" alt="Sertifikat Kompetensi System Analyst, halaman 1 dari 2">
           <div class="certificate-details"><p class="text-xs font-bold text-blue-600">BNSP (Penyelenggara: Polsri)</p>
           <p class="text-sm font-bold text-slate-900 mt-1">Sertifikasi Kompetensi System Analyst</p></div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
-          <img class="certificate-image" src="sertifikat/Data Analyst.jpg" alt="Sertifikat Pelatihan Data Analyst">
+        <div class="certificate-card bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition" tabindex="0" role="button" aria-label="Pratinjau Sertifikasi Pelatihan Data Analyst" data-preview-title="Sertifikasi Pelatihan Data Analyst (Persiapan BNSP)" data-preview-pages="sertifikat/Data Analyst.jpg|sertifikat/Data Analyst2.jpg">
+          <img class="certificate-image" src="sertifikat/Data Analyst.jpg" alt="Sertifikat Pelatihan Data Analyst, halaman 1 dari 2">
           <div class="certificate-details"><p class="text-xs font-bold text-blue-600">YEC.co.id</p>
           <p class="text-sm font-bold text-slate-900 mt-1">Sertifikasi Pelatihan Data Analyst (Persiapan BNSP)</p></div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+        <div class="certificate-card bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition" tabindex="0" role="button" aria-label="Pratinjau Data Analytics Essentials" data-preview-title="Data Analytics Essentials" data-preview-pages="sertifikat/Data Analytics Essentials Cisco Certificate_page-0001.jpg">
           <img class="certificate-image" src="sertifikat/Data Analytics Essentials Cisco Certificate_page-0001.jpg" alt="Sertifikat Data Analytic Essentials">
           <div class="certificate-details"><p class="text-xs font-bold text-blue-600">Cisco Networking Academy</p>
           <p class="text-sm font-bold text-slate-900 mt-1">Data Analytics Essentials</p></div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+        <div class="certificate-card bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition" tabindex="0" role="button" aria-label="Pratinjau Python Essentials 2" data-preview-title="Python Essentials 2" data-preview-pages="sertifikat/Python Essentials 2 Cisco Certificate_page-0001.jpg">
           <img class="certificate-image" src="sertifikat/Python Essentials 2 Cisco Certificate_page-0001.jpg" alt="Sertifikat Python Essentials 2">
           <div class="certificate-details"><p class="text-xs font-bold text-blue-600">Cisco Networking Academy</p>
           <p class="text-sm font-bold text-slate-900 mt-1">Python Essentials 2</p></div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+        <div class="certificate-card bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition" tabindex="0" role="button" aria-label="Pratinjau From Relational Model (SQL) to MongoDB Document Model" data-preview-title="From Relational Model (SQL) to MongoDB Document Model" data-preview-pages="sertifikat/From Relational Model (SQL) to MongoDBs Certificate_page-0001.jpg">
           <img class="certificate-image" src="sertifikat/From Relational Model (SQL) to MongoDBs Certificate_page-0001.jpg" alt="Sertifikat From Relational Model (SQL) to MongoDB Document Model">
           <div class="certificate-details"><p class="text-xs font-bold text-blue-600">MongoDB</p>
           <p class="text-sm font-bold text-slate-900 mt-1">From Relational Model (SQL) to MongoDB Document Model</p></div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+        <div class="certificate-card bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition" tabindex="0" role="button" aria-label="Pratinjau Data Fundamentals" data-preview-title="Data Fundamentals" data-preview-pages="sertifikat/Data Fundamentals IBM Certificate_page-0001.jpg">
           <img class="certificate-image" src="sertifikat/Data Fundamentals IBM Certificate_page-0001.jpg" alt="Sertifikat Data Fundamentals">
           <div class="certificate-details"><p class="text-xs font-bold text-blue-600">IBM SkillsBuild</p>
           <p class="text-sm font-bold text-slate-900 mt-1">Data Fundamentals</p></div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+        <div class="certificate-card bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition" tabindex="0" role="button" aria-label="Pratinjau Getting Started With Data" data-preview-title="Getting Started With Data" data-preview-pages="sertifikat/Getting Started with Data IBM Certificate_page-0001.jpg">
           <img class="certificate-image" src="sertifikat/Getting Started with Data IBM Certificate_page-0001.jpg" alt="Sertifikat Getting Started With Data">
           <div class="certificate-details"><p class="text-xs font-bold text-blue-600">IBM SkillsBuild</p>
           <p class="text-sm font-bold text-slate-900 mt-1">Getting Started With Data</p></div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+        <div class="certificate-card bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition" tabindex="0" role="button" aria-label="Pratinjau Workshop Public Speaking" data-preview-title="Workshop Public Speaking" data-preview-pages="sertifikat/Sertifikat Workshop Public Speaking_page-0001.jpg">
           <img class="certificate-image" src="sertifikat/Sertifikat Workshop Public Speaking_page-0001.jpg" alt="Sertifikat Workshop Public Speaking">
           <div class="certificate-details"><p class="text-xs font-bold text-blue-600">Jurusan MI Polsri</p>
           <p class="text-sm font-bold text-slate-900 mt-1">Workshop Public Speaking</p></div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+        <div class="certificate-card bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition" tabindex="0" role="button" aria-label="Pratinjau Data Querying Basics - SQL" data-preview-title="Data Querying Basics - SQL" data-preview-pages="sertifikat/Sertifikat Data Querying Basics_page-0001 (1).jpg">
           <img class="certificate-image" src="sertifikat/Sertifikat Data Querying Basics_page-0001 (1).jpg" alt="Sertifikat Data Querying Basics - SQL">
           <div class="certificate-details"><p class="text-xs font-bold text-blue-600">InfluxData</p>
           <p class="text-sm font-bold text-slate-900 mt-1">Data Querying Basics - SQL</p></div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition">
+        <div class="certificate-card bg-white rounded-xl border border-slate-200 hover:border-blue-300 transition" tabindex="0" role="button" aria-label="Pratinjau Introduction to Data Science" data-preview-title="Introduction to Data Science" data-preview-pages="sertifikat/IntrotoDataScienceUpdate20261212-20-8gn8go_page-0001.jpg">
           <img class="certificate-image" src="sertifikat/IntrotoDataScienceUpdate20261212-20-8gn8go_page-0001.jpg" alt="Sertifikat Introduction to Data Science">
           <div class="certificate-details"><p class="text-xs font-bold text-blue-600">Cisco Networking Academy</p>
           <p class="text-sm font-bold text-slate-900 mt-1">Introduction to Data Science</p></div>
@@ -624,12 +637,72 @@
     </div>
   </footer>
 
+  <div class="certificate-preview" id="certificate-preview" aria-hidden="true">
+    <div class="certificate-preview-panel" role="dialog" aria-modal="true" aria-label="Pratinjau sertifikat">
+      <button class="certificate-preview-close" type="button" aria-label="Tutup pratinjau">&times;</button>
+      <button class="certificate-preview-nav certificate-preview-prev" type="button" aria-label="Halaman sebelumnya" hidden>&lsaquo;</button>
+      <img class="certificate-preview-image" alt="">
+      <button class="certificate-preview-nav certificate-preview-next" type="button" aria-label="Halaman berikutnya" hidden>&rsaquo;</button>
+      <span class="certificate-preview-count" hidden></span>
+      <p class="certificate-preview-caption"></p>
+    </div>
+  </div>
+
   <!-- SCRIPT FILTER PROYEK -->
   <script>
     const floatingNav = document.querySelector('.glass-nav');
     const updateFloatingNav = () => floatingNav.classList.toggle('is-scrolled', window.scrollY > 24);
     updateFloatingNav();
     window.addEventListener('scroll', updateFloatingNav, { passive: true });
+
+    const certificatePreview = document.querySelector('#certificate-preview');
+    const previewImage = certificatePreview.querySelector('.certificate-preview-image');
+    const previewCaption = certificatePreview.querySelector('.certificate-preview-caption');
+    const previewCount = certificatePreview.querySelector('.certificate-preview-count');
+    const previewPrev = certificatePreview.querySelector('.certificate-preview-prev');
+    const previewNext = certificatePreview.querySelector('.certificate-preview-next');
+    let previewPages = [];
+    let previewIndex = 0;
+    let previewCloseTimer;
+    const showCertificatePage = () => {
+      previewImage.src = previewPages[previewIndex];
+      previewImage.alt = `${previewCaption.textContent}, halaman ${previewIndex + 1} dari ${previewPages.length}`;
+      const hasSlides = previewPages.length > 1;
+      previewPrev.hidden = previewNext.hidden = previewCount.hidden = !hasSlides;
+      previewCount.textContent = `${previewIndex + 1} / ${previewPages.length}`;
+    };
+    const openCertificatePreview = card => {
+      clearTimeout(previewCloseTimer);
+      previewPages = card.dataset.previewPages.split('|');
+      previewIndex = 0;
+      previewCaption.textContent = card.dataset.previewTitle;
+      showCertificatePage();
+      certificatePreview.classList.add('is-open');
+      certificatePreview.setAttribute('aria-hidden', 'false');
+    };
+    const closeCertificatePreview = () => {
+      certificatePreview.classList.remove('is-open');
+      certificatePreview.setAttribute('aria-hidden', 'true');
+      previewImage.removeAttribute('src');
+    };
+    document.querySelectorAll('.certificate-card').forEach(card => {
+      card.addEventListener('click', () => openCertificatePreview(card));
+      card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openCertificatePreview(card); }
+      });
+    });
+    certificatePreview.querySelector('.certificate-preview-close').addEventListener('click', closeCertificatePreview);
+    certificatePreview.addEventListener('click', event => {
+      if (event.target === certificatePreview) closeCertificatePreview();
+    });
+    previewPrev.addEventListener('click', () => { previewIndex = (previewIndex + previewPages.length - 1) % previewPages.length; showCertificatePage(); });
+    previewNext.addEventListener('click', () => { previewIndex = (previewIndex + 1) % previewPages.length; showCertificatePage(); });
+    document.addEventListener('keydown', event => {
+      if (!certificatePreview.classList.contains('is-open')) return;
+      if (event.key === 'Escape') closeCertificatePreview();
+      if (event.key === 'ArrowLeft' && previewPages.length > 1) previewPrev.click();
+      if (event.key === 'ArrowRight' && previewPages.length > 1) previewNext.click();
+    });
 
     if ('IntersectionObserver' in window) {
       document.body.classList.add('motion-ready');
